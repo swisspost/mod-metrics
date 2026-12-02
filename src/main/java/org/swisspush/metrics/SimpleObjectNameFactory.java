@@ -1,8 +1,8 @@
 package org.swisspush.metrics;
 
 import com.codahale.metrics.jmx.ObjectNameFactory;
-import io.vertx.core.logging.Logger;
-import io.vertx.core.logging.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.management.MalformedObjectNameException;
 import javax.management.ObjectName;
