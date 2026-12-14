@@ -29,7 +29,7 @@ public class MetricsTests {
     @Before
     public void setUp(TestContext context) {
         vertx = Vertx.vertx();
-        vertx.deployVerticle("org.swisspush.metrics.MetricsModule", context.asyncAssertSuccess());
+        vertx.deployVerticle("org.swisspush.metrics.MetricsModule").onComplete(context.asyncAssertSuccess());
     }
 
     @Test
@@ -290,6 +290,6 @@ public class MetricsTests {
     }
 
     private void eventBusSend(JsonObject operation, Handler<AsyncResult<Message<JsonObject>>> handler){
-        vertx.eventBus().request(address, operation, handler);
+        vertx.eventBus().<JsonObject>request(address, operation).onComplete(handler);
     }
 }
